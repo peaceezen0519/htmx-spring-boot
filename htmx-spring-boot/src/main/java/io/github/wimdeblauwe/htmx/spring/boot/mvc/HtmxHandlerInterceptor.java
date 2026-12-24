@@ -7,6 +7,7 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.web.method.HandlerMethod;
 import org.springframework.web.servlet.HandlerInterceptor;
 import org.springframework.web.servlet.ModelAndView;
+import org.springframework.web.servlet.resource.ResourceHttpRequestHandler;
 
 /**
  * HandlerInterceptor that adds htmx specific headers to the response.
@@ -33,7 +34,7 @@ public class HtmxHandlerInterceptor implements HandlerInterceptor {
                              HttpServletResponse response,
                              Object handler) {
 
-        setVary(request, response);
+        setVary(response, handler);
         request.setAttribute(RequestContextUtils.HTMX_REQUEST_CONTEXT_ATTRIBUTE, HtmxRequest.fromRequest(request));
 
         if (handler instanceof HandlerMethod handlerMethod) {
@@ -43,8 +44,13 @@ public class HtmxHandlerInterceptor implements HandlerInterceptor {
         return true;
     }
 
-    private void setVary(HttpServletRequest request, HttpServletResponse response) {
-        if (request.getHeader(HtmxRequestHeader.HX_REQUEST.getValue()) != null) {
+    /**
+     * Tells caches that the response can depend on the HX-Request header. Requests without that header need this
+     * too, otherwise a cache answers a later htmx request with the full page it got for a normal one.
+     * Static resources are the same for every request.
+     */
+    private void setVary(HttpServletResponse response, Object handler) {
+        if (!(handler instanceof ResourceHttpRequestHandler)) {
             response.addHeader(HttpHeaders.VARY, HtmxRequestHeader.HX_REQUEST.getValue());
         }
     }
