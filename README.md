@@ -1,3 +1,5 @@
+> **This is a copy of [htmx-spring-boot](https://github.com/wimdeblauwe/htmx-spring-boot) by Wim Deblauwe.** Go there for updates, questions and issues.
+
 [![Discord](https://img.shields.io/discord/725789699527933952)](https://four.htmx.org/discord)
 [![Maven Central](https://maven-badges.sml.io/sonatype-central/io.github.wimdeblauwe/htmx-spring-boot/badge.svg)](https://maven-badges.sml.io/sonatype-central/io.github.wimdeblauwe/htmx-spring-boot)
 [![javadoc](https://javadoc.io/badge2/io.github.wimdeblauwe/htmx-spring-boot/javadoc.svg)](https://javadoc.io/doc/io.github.wimdeblauwe/htmx-spring-boot)
