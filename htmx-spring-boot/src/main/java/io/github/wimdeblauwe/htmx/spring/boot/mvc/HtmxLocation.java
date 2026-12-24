@@ -93,6 +93,7 @@ public class HtmxLocation {
                 handler != null ||
                 target != null ||
                 swap != null ||
+                select != null ||
                 !CollectionUtils.isEmpty(values) ||
                 !CollectionUtils.isEmpty(headers);
     }
