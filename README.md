@@ -19,9 +19,18 @@ With these tools, developers can quickly implement htmx-driven interactions, suc
 
 ## Maven configuration
 
-The project provides the following libraries, which are available
-on [Maven Central](https://mvnrepository.com/artifact/io.github.wimdeblauwe/htmx-spring-boot-thymeleaf),
-so it is easy to add the desired dependency to your project.
+Version 6.2.0, with the changes made in this copy, is not on Maven Central. You need Java 17 to 21. This puts it in the
+Maven folder on your computer (`~/.m2`), after which `6.2.0` works as the version below:
+
+```bash
+git clone --branch 6.2.0 https://github.com/peaceezen0519/htmx-spring-boot
+cd htmx-spring-boot
+./mvnw install -DskipTests
+```
+
+The original project's versions are available
+on [Maven Central](https://mvnrepository.com/artifact/io.github.wimdeblauwe/htmx-spring-boot-thymeleaf).
+The project provides the following libraries.
 
 ### htmx-spring-boot
 
@@ -47,6 +56,33 @@ Provides a [Thymeleaf](https://www.thymeleaf.org/) dialect to easily work with h
 ```
 
 ## Usage
+
+### Example
+
+This controller answers a normal request with a full page, and a request of htmx with only the part that changes:
+
+```java
+@RestController
+class GreetingController {
+
+    @GetMapping("/greeting")
+    String page() {
+        return "<html><body><h1>Hello</h1></body></html>";
+    }
+
+    @HxRequest
+    @HxTrigger("greeted")
+    @GetMapping("/greeting")
+    String fragment() {
+        return "<h1>Hello</h1>";
+    }
+}
+```
+
+| Request | `Vary` header | `HX-Trigger` header | Body |
+| --- | --- | --- | --- |
+| `curl -i localhost:8080/greeting` | `HX-Request` | | `<html><body><h1>Hello</h1></body></html>` |
+| `curl -i -H "HX-Request: true" localhost:8080/greeting` | `HX-Request` | `greeted` | `<h1>Hello</h1>` |
 
 ### Configuration
 
