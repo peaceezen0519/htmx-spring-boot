@@ -1,8 +1,12 @@
 package io.github.wimdeblauwe.htmx.spring.boot.mvc;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 
 import java.time.Duration;
+import java.util.function.UnaryOperator;
+import java.util.stream.Stream;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -141,6 +145,34 @@ public class HtmxReswapTest {
     void testSwapEmpty() {
         var reswap = HtmxReswap.innerHtml().swapEmpty();
         assertThat(reswap).hasToString("innerHTML swapEmpty:true");
+    }
+
+    @ParameterizedTest
+    @MethodSource("settings")
+    void testEveryOptionMakesADifference(UnaryOperator<HtmxReswap> option) {
+        var plain = HtmxReswap.innerHtml();
+        var reswap = option.apply(HtmxReswap.innerHtml());
+
+        assertThat(reswap).isNotEqualTo(plain);
+        assertThat(reswap).doesNotHaveSameHashCodeAs(plain);
+        assertThat(reswap).isEqualTo(option.apply(HtmxReswap.innerHtml()));
+        assertThat(reswap).hasSameHashCodeAs(option.apply(HtmxReswap.innerHtml()));
+    }
+
+    static Stream<UnaryOperator<HtmxReswap>> settings() {
+        return Stream.of(
+                reswap -> reswap.swap(Duration.ofMillis(200)),
+                reswap -> reswap.settle(Duration.ofMillis(200)),
+                reswap -> reswap.scroll(HtmxReswap.Position.TOP),
+                reswap -> reswap.scrollTarget("#target"),
+                reswap -> reswap.show(HtmxReswap.Position.TOP),
+                reswap -> reswap.showTarget("#target"),
+                reswap -> reswap.focusScroll(true),
+                reswap -> reswap.target("#target"),
+                HtmxReswap::transition,
+                HtmxReswap::ignoreTitle,
+                HtmxReswap::strip,
+                HtmxReswap::swapEmpty);
     }
 
 }

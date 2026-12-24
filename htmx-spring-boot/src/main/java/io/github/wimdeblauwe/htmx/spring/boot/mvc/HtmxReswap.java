@@ -388,12 +388,17 @@ public class HtmxReswap {
                 Objects.equals(scrollTarget, that.scrollTarget) &&
                 show == that.show &&
                 Objects.equals(showTarget, that.showTarget) &&
-                Objects.equals(focusScroll, that.focusScroll);
+                Objects.equals(focusScroll, that.focusScroll) &&
+                ignoreTitle == that.ignoreTitle &&
+                Objects.equals(target, that.target) &&
+                strip == that.strip &&
+                swapEmpty == that.swapEmpty;
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(type, swap, settle, scroll, scrollTarget, show, showTarget, transition, focusScroll);
+        return Objects.hash(type, swap, settle, scroll, scrollTarget, show, showTarget, transition, focusScroll,
+                ignoreTitle, target, strip, swapEmpty);
     }
 
     @Override
