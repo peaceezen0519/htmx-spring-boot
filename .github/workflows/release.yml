@@ -7,6 +7,8 @@ on:
 jobs:
   release:
     name: Release on Sonatype OSS
+    # Maven Central belongs to the original project
+    if: github.repository == 'wimdeblauwe/htmx-spring-boot'
     runs-on: ubuntu-latest
 
     steps:
