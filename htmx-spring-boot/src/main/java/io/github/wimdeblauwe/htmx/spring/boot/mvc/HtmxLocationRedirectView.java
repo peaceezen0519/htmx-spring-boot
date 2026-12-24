@@ -69,7 +69,7 @@ public class HtmxLocationRedirectView extends RedirectView {
      * @param exposeModelAttributes whether model attributes should be exposed as query parameters
      */
     public HtmxLocationRedirectView(String url, boolean contextRelative, boolean exposeModelAttributes) {
-        super(url, contextRelative, exposeModelAttributes);
+        super(url, contextRelative, false, exposeModelAttributes);
     }
 
     /**
