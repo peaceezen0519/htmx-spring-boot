@@ -3,6 +3,8 @@ package io.github.wimdeblauwe.htmx.spring.boot.mvc;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+import org.springframework.mock.web.MockHttpServletRequest;
+import org.springframework.mock.web.MockHttpServletResponse;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.stereotype.Controller;
 import org.springframework.test.context.ContextConfiguration;
@@ -10,12 +12,15 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.servlet.resource.ResourceHttpRequestHandler;
 
 import static io.github.wimdeblauwe.htmx.spring.boot.mvc.HeaderResultMatchers.header;
 import static io.github.wimdeblauwe.htmx.spring.boot.mvc.HtmxRequestHeader.HX_REQUEST;
 import static io.github.wimdeblauwe.htmx.spring.boot.mvc.HtmxResponseHeader.*;
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.*;
 import static org.hamcrest.collection.IsIterableContainingInRelativeOrder.containsInRelativeOrder;
+import static org.mockito.Mockito.mock;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.model;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -74,7 +79,17 @@ class HtmxHandlerInterceptorTest {
     public void testVaryNoHxRequest() throws Exception {
         mockMvc.perform(get("/hx-vary"))
                .andExpect(status().isOk())
-               .andExpect(header().stringValues("Vary", not(containsInRelativeOrder(HX_REQUEST.getValue()))));
+               .andExpect(header().stringValues("Vary", containsInRelativeOrder(HX_REQUEST.getValue())));
+    }
+
+    @Test
+    public void testVaryStaticResource() {
+        var response = new MockHttpServletResponse();
+        var interceptor = new HtmxHandlerInterceptor(mock(HtmxHandlerMethodHandler.class));
+
+        interceptor.preHandle(new MockHttpServletRequest("GET", "/app.css"), response, new ResourceHttpRequestHandler());
+
+        assertThat(response.getHeaders("Vary")).isEmpty();
     }
 
     @Test
